@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>⚠ CẢNH BÁO BẢO MẬT - VIRUS ĐANG XÂM NHẬP</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0000;
+      color: #ff3333;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+      user-select: none;
+      transition: background 0.8s;
+    }
+
+    /* ===== PHASE 1 ===== */
+    #phase1 { width: 100%; max-width: 400px; }
+    .skull {
+      font-size: 4.6rem;
+      animation: pulse 0.5s infinite alternate;
+      margin-bottom: 4px;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); text-shadow: 0 0 12px #ff0000; }
+      to { transform: scale(1.15); text-shadow: 0 0 28px #ff0000, 0 0 45px #ff2222; }
+    }
+    h1 {
+      font-size: 1.4rem;
+      color: #ff1a1a;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px #ff0000;
+      letter-spacing: 1px;
+      animation: glitch 0.3s infinite;
+    }
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, 2px); }
+      100% { transform: translate(0); }
+    }
+    .steal-text {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ff0000;
+      text-shadow: 0 0 12px #ff0000, 0 0 25px #ff3333;
+      margin: 6px 0;
+      letter-spacing: 1.5px;
+      animation: blink-steal 0.65s infinite;
+    }
+    @keyframes blink-steal {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .face-box {
+      width: 160px;
+      height: 160px;
+      border: 3px solid #ff2222;
+      border-radius: 12px;
+      margin: 10px auto;
+      position: relative;
+      background: #1a0000;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(255,0,0,0.4);
+    }
+    .face-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: #ff0000;
+      box-shadow: 0 0 10px #ff0000;
+      animation: scanline 1.6s linear infinite;
+    }
+    @keyframes scanline {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+    .face-icon {
+      font-size: 4.5rem;
+      line-height: 160px;
+      opacity: 0.7;
+      animation: facepulse 1.4s infinite;
+    }
+    @keyframes facepulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.9; }
+    }
+    .face-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ff6666;
+      margin-top: 2px;
+      animation: blink-steal 1s infinite;
+    }
+    .status {
+      background: #220000;
+      border: 1px solid #ff3333;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: #ffb0b0;
+      line-height: 1.5;
+    }
+    .progress-container {
+      width: 100%;
+      height: 16px;
+      background: #1a0000;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0 4px;
+      border: 1px solid #ff3333;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff0000, #ff4400, #ff0000);
+      background-size: 200% 100%;
+      animation: move 1.1s linear infinite;
+      border-radius: 10px;
+      transition: width 0.25s;
+    }
+    @keyframes move {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+    #percent {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ff5555;
+      margin-bottom: 6px;
+    }
+    .log {
+      text-align: left;
+      font-size: 0.75rem;
+      color: #ff9999;
+      height: 95px;
+      overflow: hidden;
+      margin-top: 8px;
+      font-family: monospace;
+      background: #0a0000;
+      border-radius: 8px;
+      padding: 7px 9px;
+      border: 1px solid #441111;
+    }
+    .log div {
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== PHASE 2 - BOTNET ===== */
+    #phase2 {
+      display: none;
+      width: 100%;
+      max-width: 400px;
+    }
+    .botnet-icon {
+      font-size: 4.2rem;
+      margin-bottom: 8px;
+      animation: pulse 0.6s infinite alternate;
+      filter: drop-shadow(0 0 12px #00ff00);
+    }
+    .botnet-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #00ff66;
+      text-shadow: 0 0 15px #00ff66, 0 0 30px #00cc44;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+      animation: glitch 0.4s infinite;
+    }
+    .botnet-sub {
+      font-size: 1.05rem;
+      color: #66ff99;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .botnet-box {
+      background: #001a0d;
+      border: 2px solid #00ff66;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #a0ffc0;
+      line-height: 1.7;
+      box-shadow: 0 0 20px rgba(0,255,100,0.25);
+    }
+    .botnet-box div {
+      margin-bottom: 4px;
+    }
+    .botnet-box .ok {
+      color: #00ff66;
+      font-weight: 700;
+    }
+    .botnet-progress {
+      width: 100%;
+      height: 14px;
+      background: #002211;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+      border: 1px solid #00ff66;
+    }
+    .botnet-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00cc44, #00ff66, #00cc44);
+      background-size: 200% 100%;
+      animation: move 1s linear infinite;
+      transition: width 0.3s;
+    }
+    .botnet-log {
+      text-align: left;
+      font-size: 0.78rem;
+      color: #66ff99;
+      height: 110px;
+      overflow: hidden;
+      margin-top: 10px;
+      font-family: monospace;
+      background: #001108;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid #004422;
+    }
+    .botnet-log div {
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PHASE 1: Virus + Face Scan -->
+  <div id="phase1">
+    <div class="skull">☠️</div>
+    <h1>⚠ VIRUS ĐANG XÂM NHẬP</h1>
+    <div class="steal-text">ĐANG LẤY THÔNG TIN...</div>
+
+    <div class="face-box">
+      <div class="face-icon">👤</div>
+    </div>
+    <div class="face-label">ĐANG QUÉT KHUÔN MẶT CỦA BẠN...</div>
+
+    <div class="status" id="statusText">
+      Hệ thống phát hiện mã độc nguy hiểm!<br>
+      Đang cố gắng kiểm soát thiết bị của bạn...
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+    <div id="percent">0%</div>
+
+    <div class="log" id="log"></div>
+  </div>
+
+  <!-- PHASE 2: Botnet -->
+  <div id="phase2">
+    <div class="botnet-icon">📡</div>
+    <div class="botnet-title">KẾT NỐI BOTNET THÀNH CÔNG</div>
+    <div class="botnet-sub">Thiết bị đã bị chiếm quyền điều khiển từ xa</div>
+
+    <div class="botnet-box">
+      <div><span class="ok">✓</span> Khuôn mặt đã được quét xong</div>
+      <div><span class="ok">✓</span> Dữ liệu đã được gửi lên máy chủ</div>
+      <div><span class="ok">✓</span> Kết nối Botnet thành công</div>
+      <div><span class="ok">✓</span> Quyền điều khiển từ xa: <b>ĐÃ KÍCH HOẠT</b></div>
+      <div style="margin-top:8px;color:#ff4444;font-weight:700;font-size:0.95rem;">⚠ ĐÃ LẤY HẾT THÔNG TIN TRONG MÁY</div>
+      <div style="margin-top:4px;color:#ff6666;">Không tắt máy hoặc bạn sẽ mất dữ liệu</div>
+    </div>
+
+    <div class="botnet-progress">
+      <div class="botnet-bar" id="botnetBar"></div>
+    </div>
+    <div id="botnetPercent" style="color:#00ff66;font-weight:800;font-size:1.1rem;">0%</div>
+
+    <div class="botnet-log" id="botnetLog"></div>
+  </div>
+
+  <script>
+    // ===== PHASE 1 =====
+    const bar = document.getElementById('bar');
+    const percentEl = document.getElementById('percent');
+    const log = document.getElementById('log');
+    const statusText = document.getElementById('statusText');
+
+    const logs = [
+      "> Đang quét bộ nhớ hệ thống...",
+      "> Phát hiện tiến trình lạ...",
+      "> Đang giải mã payload...",
+      "> Cố gắng truy cập dữ liệu nhạy cảm...",
+      "> Đang bypass tường lửa...",
+      "> Kết nối máy chủ điều khiển...",
+      "> Đang tải module bổ sung...",
+      "> Đang mã hóa tệp tin...",
+      "> Cố gắng chiếm quyền quản trị...",
+      "> Đang ẩn dấu vết...",
+      "> Đang quét đặc điểm khuôn mặt...",
+      "> Đang đối chiếu dữ liệu sinh trắc học...",
+      "> Virus đang hoạt động mạnh hơn...",
+      "> Không thể dừng tiến trình..."
+    ];
+
+    const statusMessages = [
+      "Hệ thống phát hiện mã độc nguy hiểm!<br>Đang cố gắng kiểm soát thiết bị của bạn...",
+      "Cảnh báo: Mã độc đang lan rộng!<br>Hiệu suất máy giảm mạnh...",
+      "Phát hiện hành vi đáng ngờ!<br>Đang cố gắng khóa thiết bị...",
+      "Virus đang chiếm quyền điều khiển!<br>Không tắt máy lúc này...",
+      "Đang thu thập dữ liệu sinh trắc học...<br>Không di chuyển khuôn mặt!"
+    ];
+
+    let percent = 0;
+    let logIndex = 0;
+    let statusIndex = 0;
+    let phase1Done = false;
+
+    function addLog(text) {
+      const line = document.createElement('div');
+      line.textContent = text;
+      log.appendChild(line);
+      if (log.children.length > 6) log.removeChild(log.firstChild);
+    }
+
+    const phase1Interval = setInterval(() => {
+      if (phase1Done) return;
+
+      if (percent >= 96) {
+        percent = 100;
+        bar.style.width = "100%";
+        percentEl.textContent = "100%";
+        clearInterval(phase1Interval);
+        setTimeout(startPhase2, 1200);
+        return;
+      }
+
+      percent += Math.floor(Math.random() * 5) + 2;
+      if (percent > 96) percent = 96;
+
+      bar.style.width = percent + '%';
+      percentEl.textContent = percent + '%';
+
+      if (Math.random() > 0.35) {
+        addLog(logs[logIndex % logs.length]);
+        logIndex++;
+      }
+
+      if (Math.random() > 0.9) {
+        statusIndex = (statusIndex + 1) % statusMessages.length;
+        statusText.innerHTML = statusMessages[statusIndex];
+      }
+    }, 280);
+
+    // ===== PHASE 2 - BOTNET =====
+    function startPhase2() {
+      phase1Done = true;
+      document.getElementById('phase1').style.display = 'none';
+      document.getElementById('phase2').style.display = 'block';
+      document.body.style.background = '#00140a';
+      document.title = "⚠ THIẾT BỊ ĐÃ BỊ CHIẾM QUYỀN - BOTNET";
+
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 100, 300, 100, 500]);
+      }
+
+      const botnetBar = document.getElementById('botnetBar');
+      const botnetPercent = document.getElementById('botnetPercent');
+      const botnetLog = document.getElementById('botnetLog');
+
+      const botnetLogs = [
+        "> Đang xác thực thiết bị với Botnet...",
+        "> IP đã được ghi nhận...",
+        "> Đang cấp quyền điều khiển từ xa...",
+        "> Module remote access đã kích hoạt...",
+        "> Đang đồng bộ dữ liệu lên node chính...",
+        "> Kết nối P2P với các node khác...",
+        "> Botnet command channel: ONLINE",
+        "> Đang chờ lệnh từ Command & Control...",
+        "> Thiết bị đã sẵn sàng nhận lệnh...",
+        "> Trạng thái: ĐANG BỊ ĐIỀU KHIỂN TỪ XA"
+      ];
+
+      let bPercent = 0;
+      let bLogIndex = 0;
+
+      function addBotnetLog(text) {
+        const line = document.createElement('div');
+        line.textContent = text;
+        botnetLog.appendChild(line);
+        if (botnetLog.children.length > 7) botnetLog.removeChild(botnetLog.firstChild);
+      }
+
+      const phase2Interval = setInterval(() => {
+        if (bPercent >= 100) {
+          clearInterval(phase2Interval);
+          botnetBar.style.width = "100%";
+          botnetPercent.textContent = "100% - HOÀN THÀNH";
+          botnetPercent.style.color = "#00ff66";
+
+          // Hiện thông báo hoàn thành
+          addBotnetLog("> ===== QUÁ TRÌNH HOÀN TẤT =====");
+          addBotnetLog("> Đã lấy hết thông tin trong máy");
+          addBotnetLog("> Thiết bị đã thuộc quyền kiểm soát của Botnet");
+          addBotnetLog("> Trạng thái: HOÀN THÀNH");
+
+          // Đổi title
+          document.title = "⚠ HOÀN THÀNH - THIẾT BỊ ĐÃ BỊ CHIẾM";
+
+          if (navigator.vibrate) {
+            navigator.vibrate([200, 100, 200, 100, 400]);
+          }
+          return;
+        }
+
+        bPercent += Math.floor(Math.random() * 6) + 3;
+        if (bPercent > 100) bPercent = 100;
+
+        botnetBar.style.width = bPercent + '%';
+        botnetPercent.textContent = bPercent + '%';
+
+        if (Math.random() > 0.4) {
+          addBotnetLog(botnetLogs[bLogIndex % botnetLogs.length]);
+          bLogIndex++;
+        }
+      }, 350);
+    }
+
+    // Chặn nút back
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+      history.go(1);
+    };
+
+    // Rung phase 1
+    if (navigator.vibrate) {
+      setInterval(() => {
+        if (!phase1Done) navigator.vibrate([150, 60, 150]);
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
